@@ -1,0 +1,179 @@
+/* Seção de Parceiros */
+.partners {
+    background-color: #ffffff;
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+.partners-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.partners-header h2 {
+    font-size: 2rem;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.partners-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.carousel-container {
+    overflow: hidden;
+    margin: 0 -20px;
+    padding: 20px;
+    position: relative;
+}
+
+.carousel-container::before,
+.carousel-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.carousel-container::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+}
+
+.carousel-container::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+}
+
+.partners-carousel {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    gap: 30px;
+    padding: 10px 5px;
+    will-change: transform;
+}
+
+.partner-item {
+    min-width: 280px;
+    padding: 25px;
+    background: white;
+    border-radius: 16px;
+    text-align: center;
+    flex-shrink: 0;
+    border: 1px solid #eee;
+    transition: all 0.3s ease;
+}
+
+.partner-item:hover {
+    transform: translateY(-5px);
+    border-color: #e60023;
+}
+
+.partner-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 2px solid #eee;
+}
+
+.circle-image {
+    border-radius: 50%;
+}
+
+.partner-item h3 {
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.verified-icon {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-left: 4px;
+    margin-top: -2px;
+    display: inline-block;
+    opacity: 0.9;
+}
+
+.verified-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.followers-count {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.btn-partner-link {
+    color: #e60023;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-partner-link:hover {
+    color: #1a1a1a;
+    gap: 8px;
+}
+
+.partners-cta {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .partners {
+        padding: 60px 0;
+    }
+
+    .carousel-container {
+        margin: 0 -15px;
+        padding: 15px;
+    }
+
+    .carousel-container::before,
+    .carousel-container::after {
+        width: 50px;
+    }
+
+    .partner-item {
+        min-width: 260px;
+        padding: 20px;
+    }
+
+    .partner-logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .partners-carousel {
+        gap: 20px;
+        padding: 5px;
+    }
+
+    .growth-badge {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+    }
+}

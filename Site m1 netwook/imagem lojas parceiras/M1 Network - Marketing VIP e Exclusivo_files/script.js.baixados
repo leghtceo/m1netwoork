@@ -1,0 +1,139 @@
+function loadExternalWidget() {
+    (function(d, script) {
+        if (d.querySelector('script[src="https://w.app/widget-v1/LnJHru.js"]')) {
+            return;
+        }
+        script = d.createElement('script');
+        script.type = 'text/javascript';
+        script.async = true;
+        script.src = 'https://w.app/widget-v1/LnJHru.js';
+        d.getElementsByTagName('head')[0].appendChild(script);
+    }(document));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    // Carrega o widget de WhatsApp
+    loadExternalWidget(); 
+    
+    // 1. Funcionalidade do Menu Hambúrguer
+    const hamburgerMenu = document.getElementById('hamburger-menu');
+    const mainNav = document.getElementById('main-nav');
+
+    if (hamburgerMenu && mainNav) {
+        hamburgerMenu.addEventListener('click', () => {
+            hamburgerMenu.classList.toggle('active');
+            mainNav.classList.toggle('active');
+        });
+    }
+
+    // 2. Funcionalidade do Carrossel de Parceiros (LOOP INFINITO)
+    const carousel = document.querySelector('.partners-carousel');
+    
+    if (carousel) {
+        let originalItems = Array.from(document.querySelectorAll('.partner-item'));
+        
+        // Se não houver itens, para a execução
+        if (originalItems.length === 0) return; 
+
+        // Define o número de itens visíveis/clonados (o número de clones deve ser maior ou igual aos itens visíveis)
+        const cloneCount = 4; 
+        
+        // Clonar os últimos itens e colocá-los no início
+        for (let i = 0; i < cloneCount; i++) {
+            const clone = originalItems[originalItems.length - 1 - i].cloneNode(true);
+            clone.classList.add('clone');
+            carousel.prepend(clone);
+        }
+
+        // Clonar os primeiros itens e colocá-los no final
+        for (let i = 0; i < cloneCount; i++) {
+            const clone = originalItems[i].cloneNode(true);
+            clone.classList.add('clone');
+            carousel.appendChild(clone);
+        }
+        
+        // Atualiza a lista de todos os itens (originais + clones)
+        let allItems = Array.from(document.querySelectorAll('.partners-carousel .partner-item'));
+        let currentIndex = cloneCount; // Começamos no primeiro slide REAL (depois dos clones iniciais)
+
+        // Definindo variáveis de visualização
+        const itemsPerViewDesktop = 4;
+        const itemsPerViewMobile = 1;
+        
+        const getItemsPerView = () => {
+            return window.innerWidth <= 600 ? itemsPerViewMobile : itemsPerViewDesktop;
+        };
+        
+        const getItemWidth = () => {
+            // Recalcula a largura de um item, incluindo a margem (30px)
+            const firstOriginalItem = originalItems[0];
+            return firstOriginalItem ? firstOriginalItem.offsetWidth + 30 : 0;
+        }
+
+        /**
+         * Move e ajusta o carrossel para o loop infinito.
+         */
+        const updateCarousel = (smooth = true) => {
+            const itemWidth = getItemWidth();
+            
+            // Se não for suave (ajuste de loop), remove a transição por um instante
+            if (!smooth) {
+                carousel.style.transition = 'none';
+            } else {
+                // Reverte para a transição suave definida no CSS
+                carousel.style.transition = 'transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            }
+
+            const translateX = -currentIndex * itemWidth;
+            carousel.style.transform = `translateX(${translateX}px)`;
+            
+            // Força o repintar (refluxo) para garantir que a transição 'none' seja aplicada antes do ajuste
+            if (!smooth) {
+                // Necessário para aplicar o 'none' antes de reativar a transição
+                void carousel.offsetWidth; 
+                carousel.style.transition = 'transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            }
+        };
+
+        /**
+         * Move o carrossel para o próximo item e verifica o loop.
+         */
+        const moveToNext = () => {
+            currentIndex++;
+            updateCarousel(true);
+
+            // Se chegamos na CÓPIA do primeiro slide (o primeiro clone do final)
+            if (currentIndex === allItems.length - cloneCount) {
+                // Espera a animação acabar (0.8s) e salta para o slide real
+                setTimeout(() => {
+                    currentIndex = cloneCount; // Volta para o primeiro slide REAL
+                    updateCarousel(false); // Salto INSTANTÂNEO
+                }, 800); // Tempo igual à transição do CSS
+            }
+        };
+
+        // Inicia na posição inicial correta (pulando os clones de "trás")
+        updateCarousel(false); 
+
+        // O intervalo automático só é iniciado se o número de itens reais for maior que 1
+        if (originalItems.length > 1) {
+             let carouselInterval = setInterval(moveToNext, 3000); // Roda a cada 3 segundos
+
+            carousel.addEventListener('mouseenter', () => {
+                clearInterval(carouselInterval);
+            });
+
+            carousel.addEventListener('mouseleave', () => {
+                carouselInterval = setInterval(moveToNext, 3000);
+            });
+        }
+       
+        // Garante que o carrossel se ajuste se a tela for redimensionada
+        window.addEventListener('resize', () => {
+            // Em resize, reposicionamos para o primeiro slide real, sem animação
+            currentIndex = cloneCount;
+            updateCarousel(false);
+        });
+    }
+});
